@@ -1,7 +1,9 @@
-import { Link } from "expo-router";
+import { Link, Redirect } from "expo-router";
 import { Text, View, StyleSheet } from "react-native";
 
 export default function Index() {
+  const isLoggedIn = false;
+  if (!isLoggedIn) return <Redirect href="/login" />;
   return (
     <View style={styles.container}>
       <Text>Home</Text>

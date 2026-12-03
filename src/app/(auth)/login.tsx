@@ -1,21 +1,19 @@
 import FormInput from "@/components/form-input";
-import { Redirect } from "expo-router";
+import PrimaryButton from "@/components/primary-button";
+import { COLORS } from "@/constants/colors";
 import { SymbolView } from "expo-symbols";
 import { useState } from "react";
-import { Text, View, StyleSheet, Pressable } from "react-native";
+import { Text, View, StyleSheet } from "react-native";
 
-const COLORS = {
-  primary: "#14532D",
-  white: "#FFFFFF",
-  muted: "#5E6B66",
-  inputBorder: "#E1E7E4",
-  inputBackground: "#F8FAF9",
-};
+type LoginForm = { userId: string; site: string };
 
 export default function Login() {
-  const isLoggedIn = true;
-  if (!isLoggedIn) return <Redirect href="/login" />;
-
+  const [form, setForm] = useState<LoginForm>({ userId: "", site: "" });
+  const updateField = (field: keyof LoginForm) => (text: string) =>
+    setForm((prev) => ({ ...prev, [field]: text }));
+  const handleSubmit = () => {
+    console.log("form", form);
+  };
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -35,17 +33,26 @@ export default function Login() {
       </View>
 
       <View>
-        <FormInput label="User ID" placeholder="Enter your user ID" />
-        <FormInput label="Site" placeholder="Enter your site" />
-        <Pressable
-          accessibilityRole="button"
-          style={({ pressed }) => [
-            styles.submitButton,
-            pressed && styles.submitButtonPressed,
-          ]}
-        >
-          <Text style={styles.submitText}>Sign in</Text>
-        </Pressable>
+        <FormInput
+          label="User ID"
+          placeholder="Enter your user ID"
+          value={form.userId}
+          onChangeText={updateField("userId")}
+          autoCapitalize="none"
+          autoCorrect={false}
+        />
+        <FormInput
+          label="Site"
+          placeholder="Enter your site"
+          value={form.site}
+          onChangeText={updateField("site")}
+        />
+
+        <PrimaryButton
+          label="Sign in"
+          onPress={handleSubmit}
+          style={{ marginTop: 18 }}
+        />
       </View>
 
       <View style={styles.footer}>
@@ -91,38 +98,6 @@ const styles = StyleSheet.create({
   subHeading: {
     fontSize: 14,
     color: COLORS.muted,
-  },
-  label: {
-    marginTop: 14,
-    marginBottom: 6,
-    fontSize: 12.5,
-    fontWeight: "500",
-    color: COLORS.muted,
-  },
-  input: {
-    height: 44,
-    paddingHorizontal: 15,
-    borderWidth: 1,
-    borderRadius: 12,
-    borderColor: COLORS.inputBorder,
-    backgroundColor: COLORS.inputBackground,
-  },
-  submitButton: {
-    height: 48,
-    marginTop: 18,
-    borderRadius: 12,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: COLORS.primary,
-  },
-  submitButtonPressed: {
-    opacity: 0.8,
-  },
-  submitText: {
-    fontSize: 14,
-    lineHeight: 20.3,
-    fontWeight: "800",
-    color: COLORS.white,
   },
   footer: {
     flexDirection: "row",

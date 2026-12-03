@@ -1,30 +1,45 @@
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import { COLORS } from "@/constants/colors";
+import {
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type TextInputProps,
+} from "react-native";
 
-type FormInputProps = {
+type FormInputProps = TextInputProps & {
   label: string;
-  placeholder: string;
 };
-export default function FormInput({ label, placeholder }: FormInputProps) {
+
+export default function FormInput({
+  label,
+  style,
+  ...inputProps
+}: FormInputProps) {
   return (
     <View>
       <Text style={styles.label}>{label}</Text>
-      <TextInput style={styles.input} placeholder={placeholder} />
+      <TextInput
+        accessibilityLabel={label}
+        style={[styles.input, style]}
+        {...inputProps}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   label: {
-    color: "#5E6B66",
+    color: COLORS.muted,
     fontSize: 12.5,
-    fontWeight: 500,
+    fontWeight: "500",
     marginTop: 14,
     marginBottom: 6,
   },
   input: {
     borderWidth: 1,
-    borderColor: "#E1E7E4",
-    backgroundColor: "#F8FAF9",
+    borderColor: COLORS.inputBorder,
+    backgroundColor: COLORS.inputBackground,
     height: 44,
     paddingHorizontal: 15,
     borderRadius: 12,
