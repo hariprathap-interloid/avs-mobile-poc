@@ -5,12 +5,14 @@ import { SymbolView } from "expo-symbols";
 import { useState } from "react";
 import { Text, View, StyleSheet } from "react-native";
 
-type LoginForm = { userId: string; site: string };
+type LoginForm = { email: string; password: string };
 
 export default function Login() {
-  const [form, setForm] = useState<LoginForm>({ userId: "", site: "" });
+  const [form, setForm] = useState<LoginForm>({ email: "", password: "" });
+
   const updateField = (field: keyof LoginForm) => (text: string) =>
     setForm((prev) => ({ ...prev, [field]: text }));
+
   const handleSubmit = () => {
     console.log("form", form);
   };
@@ -34,18 +36,18 @@ export default function Login() {
 
       <View>
         <FormInput
-          label="User ID"
+          label="Email"
           placeholder="Enter your user ID"
-          value={form.userId}
-          onChangeText={updateField("userId")}
+          value={form.email}
+          onChangeText={updateField("email")}
           autoCapitalize="none"
           autoCorrect={false}
         />
         <FormInput
-          label="Site"
-          placeholder="Enter your site"
-          value={form.site}
-          onChangeText={updateField("site")}
+          label="Password"
+          placeholder="Enter your password"
+          value={form.password}
+          onChangeText={updateField("password")}
         />
 
         <PrimaryButton
