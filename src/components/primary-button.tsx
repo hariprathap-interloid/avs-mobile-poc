@@ -1,5 +1,6 @@
 import { COLORS } from "@/constants/colors";
 import {
+  ActivityIndicator,
   Pressable,
   StyleSheet,
   Text,
@@ -12,15 +13,20 @@ import {
 type PrimaryButtonProps = Omit<PressableProps, "style"> & {
   label: string;
   style?: StyleProp<ViewStyle>;
+  loading?: boolean;
 };
 
 const PrimaryButton = ({
   label,
   style,
+  disabled,
+  loading = false,
   ...buttonProps
 }: PrimaryButtonProps) => (
   <Pressable
     accessibilityRole="button"
+    accessibilityState={{ busy: loading, disabled: disabled || loading }}
+    disabled={disabled || loading}
     style={({ pressed }) => [
       styles.button,
       pressed && styles.buttonPressed,
@@ -28,7 +34,11 @@ const PrimaryButton = ({
     ]}
     {...buttonProps}
   >
-    <Text style={styles.label}>{label}</Text>
+    {loading ? (
+      <ActivityIndicator color={COLORS.white} />
+    ) : (
+      <Text style={styles.label}>{label}</Text>
+    )}
   </Pressable>
 );
 
